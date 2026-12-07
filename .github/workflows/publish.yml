@@ -1,0 +1,32 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - '0.*'
+      - '1.*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+      - name: Install and verify
+        run: |
+          pip install -e .[dev] build
+          ruff check amqpstorm_protocol codegen
+          mypy
+          python codegen/generate.py
+          git diff --exit-code amqpstorm_protocol/spec.py
+          python -m unittest discover amqpstorm_protocol/tests
+      - name: Build wheel and sdist
+        run: python -m build --outdir dist/ .
+      - name: Publish package
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          user: __token__
+          password: ${{ secrets.PYPI_API_TOKEN }}

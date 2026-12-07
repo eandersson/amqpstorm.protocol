@@ -1,0 +1,15 @@
+*.pyc
+*.pyo
+*.bkp
+*.log
+.idea
+__pycache__
+.venv*
+.coverage
+.coverage.*
+.mypy_cache
+.pytest_cache
+.ruff_cache
+build/
+dist/
+*.egg-info/

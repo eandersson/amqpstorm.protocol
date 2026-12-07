@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amqpstorm-protocol"
+description = "AMQP 0-9-1 protocol layer generated from the RabbitMQ spec, for Python 3.15+."
+readme = "README.rst"
+license = "MIT"
+authors = [
+    {name = "Erik Olof Gunnar Andersson", email = "amqpstorm@eandersson.net"},
+]
+requires-python = ">=3.15"
+dependencies = []
+dynamic = ["version"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Communications",
+    "Topic :: Internet",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Networking",
+]
+
+[project.optional-dependencies]
+dev = ["coverage>=7", "ruff>=0.16.0", "mypy"]
+
+[project.urls]
+Repository = "https://github.com/eandersson/amqpstorm-protocol"
+
+[tool.setuptools.dynamic]
+version = {attr = "amqpstorm_protocol.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["amqpstorm_protocol*"]
+exclude = ["amqpstorm_protocol.tests*"]
+
+[tool.setuptools.package-data]
+amqpstorm_protocol = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+extend-exclude = ["amqpstorm_protocol/spec.py"]
+
+[tool.ruff.lint]
+extend-select = ["E", "W", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["amqpstorm_protocol"]
+force-single-line = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+strict = true
+files = ["amqpstorm_protocol"]
+exclude = "tests/"
+
+[tool.coverage.run]
+branch = true
+source = ["amqpstorm_protocol"]
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
