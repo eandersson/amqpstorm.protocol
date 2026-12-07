@@ -3,7 +3,6 @@ import struct
 from collections.abc import Callable
 from decimal import Decimal
 from typing import Any
-
 lazy import logging
 
 from amqpstorm_protocol import exception
